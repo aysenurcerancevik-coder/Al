@@ -1,0 +1,21 @@
+name: sanal-ajan
+on:
+  schedule:
+    - cron: "7,22,37,52 13-21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ajan
+jobs:
+  tur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test_agent.py
+      - run: python3 agent.py --once
+      - if: always()
+        run: |
+          git config user.name ajan
+          git config user.email ajan@users.noreply.github.com
+          for f in veri HATA_DURDU.txt; do [ -e "$f" ] && git add "$f"; done
+          git diff --cached --quiet || (git commit -m "ajan kaydi" && git push)
