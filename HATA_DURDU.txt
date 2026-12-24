@@ -1,0 +1,1 @@
+2026-12-24 13:41:02.880328+00:00 ValueError: Invalid header value b'https://paper-api.alpaca.markets/v2\nPK3ONNT2W62EITS6A2PRAHE3M3'
