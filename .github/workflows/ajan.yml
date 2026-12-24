@@ -1,4 +1,4 @@
-name: sanal-ajan
+ name: sanal-ajan
 on:
   schedule:
     - cron: "7,22,37,52 13-21 * * 1-5"
@@ -12,7 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 test_agent.py
-      - run: python3 agent.py --once
+      - run: python3 alpaca_agent.py
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
       - if: always()
         run: |
           git config user.name ajan
