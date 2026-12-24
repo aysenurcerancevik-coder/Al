@@ -1,4 +1,4 @@
- name: sanal-ajan
+name: sanal-ajan
 on:
   schedule:
     - cron: "7,22,37,52 13-21 * * 1-5"
