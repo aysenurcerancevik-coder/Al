@@ -1,0 +1,11 @@
+name: piyasa-raporu
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 rapor.py
