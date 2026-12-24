@@ -16,7 +16,7 @@ def report(symbol, closes, price):
 
 def main():
     parts = []
-    for symbol in A.SYMBOLS:
+    for symbol in A.SYMBOLS + ["KTLEV.IS"]:
         closes, price, ts = A.fetch(symbol)
         day = A.datetime.fromtimestamp(ts, A.timezone.utc).date()
         parts.append(report(symbol, closes, price) + f"\n\nVeri tarihi: {day}")
