@@ -11,7 +11,7 @@ Bu modül mevcut sanal işlem kodlarından ayrı çalışır. **Gerçek veya san
 - GitHub Actions günlük raporu; isteğe bağlı Telegram bildirimi
 
 ## Endeks listesi
-config.json içinde 1 Ekim–31 Aralık 2026 listesi ve 1 Ocak–31 Mart 2027 için duyurulmuş liste bulunur. Dönem tarihine göre ajan otomatik seçim yapar. Yeni dönem Borsa İstanbul duyurusu yayımlandığında dosya güncellenmelidir.
+config.json içinde Borsa İstanbul'un 1 Ekim–31 Aralık 2026 dönemi için doğrulanmış 30 paylık liste bulunur. 2027 ilk çeyrek listesi henüz bu projeye eklenmedi. Yeni dönem resmi duyurusu yayımlandığında config.json güncellenene kadar ajan güvenli biçimde durur; tahmini listeyle tarama yapmaz.
 
 ## Çalıştırma
 Python 3.10 veya üzeri yeterlidir; harici Python paketi gerekmez.
