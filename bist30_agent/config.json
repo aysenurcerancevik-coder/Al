@@ -35,42 +35,6 @@
       "YKBNK"
     ]
   },
-  "next_period": {
-    "from": "2027-01-01",
-    "to": "2027-03-31",
-    "symbols": [
-      "AEFES",
-      "AKBNK",
-      "ASELS",
-      "BIMAS",
-      "EKGYO",
-      "ENKAI",
-      "EREGL",
-      "FROTO",
-      "GARAN",
-      "GUBRF",
-      "HALKB",
-      "ISCTR",
-      "KCHOL",
-      "KRDMD",
-      "MGROS",
-      "PETKM",
-      "PGSUS",
-      "SAHOL",
-      "SASA",
-      "SISE",
-      "TAVHL",
-      "TCELL",
-      "THYAO",
-      "TOASO",
-      "TRALT",
-      "TRMET",
-      "TTKOM",
-      "TUPRS",
-      "VAKBN",
-      "YKBNK"
-    ]
-  },
   "settings": {
     "history_days": "6mo",
     "volume_lookback": 20,
