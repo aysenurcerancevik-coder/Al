@@ -11,9 +11,9 @@ CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 
 def active_symbols(today=None):
     today = today or date.today()
-    for period in (CONFIG["next_period"], CONFIG["current_period"]):
-        if date.fromisoformat(period["from"]) <= today <= date.fromisoformat(period["to"]):
-            return period["symbols"], period["from"], period["to"]
+    period = CONFIG["current_period"]
+    if date.fromisoformat(period["from"]) <= today <= date.fromisoformat(period["to"]):
+        return period["symbols"], period["from"], period["to"]
     raise RuntimeError("Bu tarih için BIST 30 listesi tanımlı değil; config.json güncellenmeli.")
 
 
