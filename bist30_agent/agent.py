@@ -110,6 +110,43 @@ def analyze(symbol, bars):
             "status":status,"reasons":[reason for _,reason in checks],"bar_time":bars[-1]["time"]}
 
 
+def signal_plan(x):
+    """Conservative watch-only signal; never submits orders."""
+    price = x.get("price")
+    rsi_value = x.get("rsi")
+    ema20_value = x.get("ema20")
+    ema50_value = x.get("ema50")
+    macd_value = x.get("macd")
+    macd_signal_value = x.get("macd_signal")
+    volume_ratio = x.get("volume_ratio", 0)
+    if any(v is None for v in (price, rsi_value, ema20_value, ema50_value,
+                               macd_value, macd_signal_value)):
+        return {"signal": "VERİ YETERSİZ", "stop": None, "target": None, "rr": None}
+    if rsi_value >= 70:
+        return {"signal": "RİSKLİ — AŞIRI ISINMA", "stop": None, "target": None, "rr": None}
+    confirmed = (x.get("score", 0) >= 4 and volume_ratio >= 1.3
+                 and 45 <= rsi_value < 70 and price > ema20_value
+                 and ema20_value > ema50_value and macd_value > macd_signal_value
+                 and macd_value > 0)
+    if not confirmed:
+        return {"signal": "BEKLE — HACİM/TREND TEYİDİ EKSİK",
+                "stop": None, "target": None, "rr": None}
+    stop = max(x.get("support") or 0, min(price * 0.97, ema20_value))
+    if stop >= price:
+        return {"signal": "BEKLE — RİSK SEVİYESİ UYGUN DEĞİL",
+                "stop": None, "target": None, "rr": None}
+    risk = price - stop
+    raw_target = price + 2 * risk
+    resistance = x.get("resistance")
+    target = min(raw_target, resistance) if resistance and resistance > price else raw_target
+    reward = target - price
+    rr = reward / risk if risk else None
+    if rr is None or rr < 1.5:
+        return {"signal": "BEKLE — HEDEF/RİSK ORANI DÜŞÜK",
+                "stop": stop, "target": target, "rr": rr}
+    return {"signal": "AL ADAYI — SANAL TAKİP", "stop": stop,
+            "target": target, "rr": rr}
+
 def fmt(value):
     return "—" if value is None else f"{value:,.2f}"
 
@@ -122,11 +159,14 @@ def build_report(results, period):
              "|---|---:|---:|---:|---:|---:|---:|---|"]
     for x in sorted(results,key=lambda item:(item["score"],item["volume_ratio"]),reverse=True):
         lines.append(f"| {x['symbol']} | {fmt(x.get('price'))} | {fmt(x.get('rsi'))} | {fmt(x.get('ema20'))} | {fmt(x.get('ema50'))} | {x['volume_ratio']:.2f}x | {x['score']}/5 | {x['status']} |")
-    lines += ["","## Öne çıkan teknik seviyeler"]
+    lines += ["","## Akıllı sinyal ve risk planı (yalnızca izleme; emir göndermez)"]
     for x in sorted(results,key=lambda item:item["score"],reverse=True)[:10]:
         if x.get("error"):
             continue
+        plan = signal_plan(x)
         lines += [f"### {x['symbol']} — {x['status']}",
+          f"- Sinyal: **{plan['signal']}**",
+          f"- İzleme fiyatı: {fmt(x['price'])} TL; örnek stop: {fmt(plan['stop'])} TL; örnek hedef: {fmt(plan['target'])} TL; hedef/risk: {fmt(plan['rr'])}",
           f"- 60 günlük destek: {fmt(x['support'])} TL; direnç: {fmt(x['resistance'])} TL",
           "- Fibonacci: "+", ".join(f"{k}%: {fmt(v)} TL" for k,v in x["fib"].items()),
           f"- Puan: {x['score']}/5; RSI: {fmt(x['rsi'])}; MACD: {fmt(x['macd'])}",
